@@ -6,18 +6,32 @@
 
 <br>
 
-<img src="site/assets/hero-all.jpg" alt="Xenoblade Chronicles 3" width="100%">
+<img src="docs/screenshots/home-dark.png" alt="异度神剑3 攻略首页（深色模式）" width="100%">
 
 </div>
 
+### 界面预览 / Screenshots
+
 <table>
   <tr>
-    <td align="center"><img src="site/assets/mains/noah.jpg" alt="诺亚 / Noah" width="120"><br><sub><b>诺亚 / Noah</b></sub></td>
-    <td align="center"><img src="site/assets/mains/mio.jpg" alt="弥央 / Mio" width="120"><br><sub><b>弥央 / Mio</b></sub></td>
-    <td align="center"><img src="site/assets/mains/eunie.jpg" alt="优妮 / Eunie" width="120"><br><sub><b>优妮 / Eunie</b></sub></td>
-    <td align="center"><img src="site/assets/mains/taion.jpg" alt="泰恩 / Taion" width="120"><br><sub><b>泰恩 / Taion</b></sub></td>
-    <td align="center"><img src="site/assets/mains/lanz.jpg" alt="兰兹 / Lanz" width="120"><br><sub><b>兰兹 / Lanz</b></sub></td>
-    <td align="center"><img src="site/assets/mains/sena.jpg" alt="圣奈 / Sena" width="120"><br><sub><b>圣奈 / Sena</b></sub></td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/home-light.png" alt="浅色模式首页 / Light Mode" width="100%"><br>
+      <sub>浅色模式首页 / Light Mode</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/heroes.png" alt="英雄与觉醒 / Heroes" width="100%"><br>
+      <sub>英雄与觉醒图鉴 / Heroes</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/builds.png" alt="配装推荐与剧透防护 / Builds & Spoiler Shield" width="100%"><br>
+      <sub>配装推荐（开启剧透防护）/ Builds & Spoiler Shield</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/mobile-home.png" alt="手机端布局 / Mobile View" width="55%"><br>
+      <sub>手机端响应式布局 / Mobile View</sub>
+    </td>
   </tr>
 </table>
 
@@ -52,6 +66,7 @@
 ```text
 Xenoblade3-Guide/
 ├─ .github/workflows/pages.yml   GitHub Pages 自动部署与 Release 发布配置
+├─ docs/screenshots/             README 界面预览截图
 ├─ site/                         网页静态文件（HTML、JS、CSS、数据与图片）
 ├─ site.zip                      网页离线压缩包（与 Pages 部署内容一致）
 ├─ 异度神剑3攻略-1.1.0.apk        Android 离线安装包
@@ -109,6 +124,7 @@ This repository contains the published web app and release artifacts:
 ```text
 Xenoblade3-Guide/
 ├─ .github/workflows/pages.yml   GitHub Pages deployment & Release workflow
+├─ docs/screenshots/             README preview screenshots
 ├─ site/                         Static site source (HTML, JS, CSS, data, assets)
 ├─ site.zip                      Packaged offline site archive
 ├─ 异度神剑3攻略-1.1.0.apk        Standalone offline Android APK
