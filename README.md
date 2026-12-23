@@ -10,31 +10,6 @@
 
 </div>
 
-### 界面预览 / Screenshots
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="docs/screenshots/home-light.png" alt="浅色模式首页 / Light Mode" width="100%"><br>
-      <sub>浅色模式首页 / Light Mode</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="docs/screenshots/heroes.png" alt="英雄与觉醒 / Heroes" width="100%"><br>
-      <sub>英雄与觉醒图鉴 / Heroes</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="docs/screenshots/builds.png" alt="配装推荐与剧透防护 / Builds & Spoiler Shield" width="100%"><br>
-      <sub>配装推荐（开启剧透防护）/ Builds & Spoiler Shield</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="docs/screenshots/mobile-home.png" alt="手机端布局 / Mobile View" width="55%"><br>
-      <sub>手机端响应式布局 / Mobile View</sub>
-    </td>
-  </tr>
-</table>
-
 ---
 
 ## 中文说明
