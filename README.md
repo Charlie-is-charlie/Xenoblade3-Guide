@@ -1,6 +1,25 @@
+<div align="center">
+
 # 异度神剑3 攻略 · Aionios Guide
 
 [在线攻略 / Online Guide](https://charlie-is-charlie.github.io/Xenoblade3-Guide/) · [下载 APK / Releases](https://github.com/Charlie-is-charlie/Xenoblade3-Guide/releases) · [中文](#中文说明) | [English](#english)
+
+<br>
+
+<img src="site/assets/hero-all.jpg" alt="Xenoblade Chronicles 3" width="100%">
+
+</div>
+
+<table>
+  <tr>
+    <td align="center"><img src="site/assets/mains/noah.jpg" alt="诺亚 / Noah" width="120"><br><sub><b>诺亚 / Noah</b></sub></td>
+    <td align="center"><img src="site/assets/mains/mio.jpg" alt="弥央 / Mio" width="120"><br><sub><b>弥央 / Mio</b></sub></td>
+    <td align="center"><img src="site/assets/mains/eunie.jpg" alt="优妮 / Eunie" width="120"><br><sub><b>优妮 / Eunie</b></sub></td>
+    <td align="center"><img src="site/assets/mains/taion.jpg" alt="泰恩 / Taion" width="120"><br><sub><b>泰恩 / Taion</b></sub></td>
+    <td align="center"><img src="site/assets/mains/lanz.jpg" alt="兰兹 / Lanz" width="120"><br><sub><b>兰兹 / Lanz</b></sub></td>
+    <td align="center"><img src="site/assets/mains/sena.jpg" alt="圣奈 / Sena" width="120"><br><sub><b>圣奈 / Sena</b></sub></td>
+  </tr>
+</table>
 
 ---
 
