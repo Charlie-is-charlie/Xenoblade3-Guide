@@ -1,0 +1,17 @@
+# Local build tools, caches, and dependencies (not published to GitHub)
+android-tools/
+apk-build/
+node_modules/
+.chrome-profile*/
+
+# Local development & research files (matching reference release repo layout)
+research/
+tools/
+tests/
+package.json
+package-lock.json
+server.mjs
+QA.md
+打开攻略.cmd
+启动本地服务.cmd
+异度神剑3攻略-1.0.0.apk
