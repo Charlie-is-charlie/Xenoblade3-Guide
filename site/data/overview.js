@@ -6,8 +6,8 @@ window.XC3_OVERVIEW = {
     gameEn: "Xenoblade Chronicles 3",
     tagline: "从第一章到第七章，从 6 名主角到 22 位英雄、28 个职阶。",
     edition: "本体 + 扩展票 + Switch 2 Edition",
-    updated: "2026-12-23",
-    version: "1.1.0",
+    updated: "2026-12-24",
+    version: "1.2.0",
     description: "《异度神剑3》中文离线攻略：主线七章、配装推荐、英雄与觉醒、28 职阶、战斗系统、衔尾蛇、任务、冠名怪、宝珠、料理、收集、DLC 与 Switch 2 新增内容。"
   },
   stats: [

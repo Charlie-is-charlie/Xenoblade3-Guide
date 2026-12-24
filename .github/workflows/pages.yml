@@ -40,8 +40,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v1.1.0 >/dev/null 2>&1; then
-            echo "Release v1.1.0 already exists"
+          if gh release view v1.2.0 >/dev/null 2>&1; then
+            echo "Release v1.2.0 already exists"
           else
-            gh release create v1.1.0 "异度神剑3攻略-1.1.0.apk" SHA256SUMS.txt site.zip --title "异度神剑3攻略 1.1.0" --notes "《异度神剑3》（异度之刃3）非官方中文离线攻略。支持离线使用，site.zip 为网页运行文件。"
+            gh release create v1.2.0 "异度神剑3攻略-1.2.0.apk" SHA256SUMS.txt site.zip --title "异度神剑3攻略 1.2.0" --notes "《异度神剑3》（异度之刃3）非官方中英文离线攻略。支持离线使用，右上角可切换中文/English；site.zip 为网页运行文件。"
           fi

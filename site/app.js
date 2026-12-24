@@ -4,6 +4,7 @@
    ============================================================ */
 (function () {
   "use strict";
+  const IS_EN = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
 
   const D = {
     overview: window.XC3_OVERVIEW || {},
@@ -227,6 +228,11 @@
     });
   }
 
+  function joinUnique(a, b, sep) {
+    if (!a) return b || "";
+    if (!b || a === b) return a;
+    return a + sep + b;
+  }
   function roleLabel(role) { return ROLE_LABELS[role] || role || "任意"; }
   function roleClass(role) { return ROLE_CLASS[role] || "amber"; }
   function contentLabel(c) { return CONTENT_LABELS[c] || c || "本体"; }
@@ -268,9 +274,11 @@
     return h ? (h.content || "base") : "base";
   }
   function chapterOrder(label) {
-    const m = String(label || "").match(/第([一二三四五六七])章/);
-    if (!m) return 99;
-    return "一二三四五六七".indexOf(m[1]) + 1;
+    const s = String(label || "");
+    let m = s.match(/第([一二三四五六七])章/);
+    if (m) return "一二三四五六七".indexOf(m[1]) + 1;
+    m = s.match(/Chapter\s*([1-7])/i);
+    return m ? Number(m[1]) : 99;
   }
 
   /* ================= Spoiler guard ================= */
@@ -283,10 +291,12 @@
   function maxRankFromText(text) {
     if (!text) return 0;
     const s = String(text);
-    let rank = /通关后/.test(s) ? 8 : 0;
+    let rank = /通关后|Post-game|After clearing/i.test(s) ? 8 : 0;
     const re = /第([一二三四五六七])章/g;
     let m;
     while ((m = re.exec(s))) rank = Math.max(rank, "一二三四五六七".indexOf(m[1]) + 1);
+    const reEn = /Chapter\s*([1-7])/gi;
+    while ((m = reEn.exec(s))) rank = Math.max(rank, Number(m[1]));
     return rank;
   }
   function isSpoilerLocked(rank) {
@@ -663,7 +673,7 @@
               return `<div class="route-card locked-card"><div class="route-kicker">STEP ${String(i + 1).padStart(2, "0")}</div><h3>后续路线已隐藏</h3><p>将在${esc(unlockAfterLabel(rank))}显示。</p><span class="go">🔒 剧透防护中</span></div>`;
             }
             let routeText = r.text;
-            if (!contentAllowed("switch2")) routeText = String(routeText || "").replace(/2026 版 Shimmer[^。]*。?/g, "").trim();
+            if (!contentAllowed("switch2")) routeText = String(routeText || "").replace(/[^。.]*Shimmer[^。.]*[。.]?/g, "").trim();
             return `<div class="route-card"><div class="route-kicker">STEP ${String(i + 1).padStart(2, "0")}</div><h3>${esc(r.title)}</h3><div class="sub">${esc(r.subtitle)}</div><p>${esc(routeText)}</p>${tags(r.tags || [])}</div>`;
           }).join("")}
         </div>
@@ -740,7 +750,7 @@
         <div class="feature-grid">
           ${visibleQ.map(function (x, i) {
             let qtext = guardText(x.text);
-            if (!contentAllowed("switch2")) qtext = qtext.replace(/2026 版新增 Shimmer[^。]*。?/g, "").trim();
+            if (!contentAllowed("switch2")) qtext = qtext.replace(/[^。.]*Shimmer[^。.]*[。.]?/g, "").trim();
             return `<div class="card"><div class="eyebrow">${String(i + 1).padStart(2, "0")}</div><h3 style="margin-top:6px">${esc(x.title)}</h3><p>${esc(qtext)}</p><a class="go" style="display:inline-block;margin-top:12px;color:var(--teal);font-size:12px" href="#/${esc(x.page)}">前往 →</a></div>`;
           }).join("")}
         </div>
@@ -889,8 +899,8 @@
               <img src="${esc(heroImage(h))}" alt="${esc(h.nameZh)}" loading="lazy">
             </button>
             <div class="hero-body">
-              <div class="hero-name"><strong>${esc(h.nameZh)}</strong><small>${esc(h.nameEn)}</small></div>
-              <div class="hero-class">${esc(h.classZh || classById(h.classId)?.nameZh || "")} · ${esc(h.classEn || classById(h.classId)?.nameEn || "")}</div>
+              <div class="hero-name"><strong>${esc(h.nameZh)}</strong><small>${esc(h.nameEn && h.nameEn !== h.nameZh ? h.nameEn : "")}</small></div>
+              <div class="hero-class">${esc(joinUnique(h.classZh || classById(h.classId)?.nameZh || "", h.classEn || classById(h.classId)?.nameEn || "", " · "))}</div>
               <div class="card-tags"><div class="tag-row">${rolePill(h.role)}<span class="pill">${esc(h.unlockChapter || "任意章节")}</span></div></div>
             </div>
           </article>`;
@@ -921,7 +931,7 @@
     const html = `<div class="detail-hero">
       <img src="${esc(heroImage(h))}" alt="${esc(h.nameZh)}">
       <div>
-        <div class="eyebrow">${esc(h.nameEn || "")}</div>
+        <div class="eyebrow">${esc(h.nameEn && h.nameEn !== h.nameZh ? h.nameEn : "")}</div>
         <h2 id="detail-title">${esc(h.nameZh)}</h2>
         <div class="tag-row" style="margin:8px 0">${rolePill(h.role)} ${contentPill(h.content || "base")} ${h.unlockChapter ? `<span class="pill">${esc(h.unlockChapter)}</span>` : ""}</div>
         <p class="muted">${esc(h.notes || "")}</p>
@@ -936,7 +946,7 @@
     <div class="detail-body">
       <h3>职阶</h3>
       <div class="detail-grid">
-        <div class="kv"><div class="k">职阶</div><div class="v">${esc(h.classZh || c?.nameZh || "")} / ${esc(h.classEn || c?.nameEn || "")}</div></div>
+        <div class="kv"><div class="k">职阶</div><div class="v">${esc(joinUnique(h.classZh || c?.nameZh || "", h.classEn || c?.nameEn || "", " / "))}</div></div>
         <div class="kv"><div class="k">定位</div><div class="v">${esc(roleLabel(h.role))}</div></div>
         <div class="kv"><div class="k">继承者</div><div class="v">${esc(h.inheritor || "任选")}</div></div>
         <div class="kv"><div class="k">内容版本</div><div class="v">${esc(contentLabel(h.content || "base"))}</div></div>
@@ -997,7 +1007,7 @@
             </article>`;
           }
           return `<article class="class-card">
-            <div class="class-top"><div><h3>${esc(c.nameZh)}</h3><div class="class-en">${esc(c.nameEn)}</div></div><button type="button" class="star-btn" data-star="${esc(key)}" aria-pressed="${state.favorites[key] ? "true" : "false"}" aria-label="收藏 ${esc(c.nameZh)}" title="收藏">★</button></div>
+            <div class="class-top"><div><h3>${esc(c.nameZh)}</h3><div class="class-en">${esc(c.nameEn && c.nameEn !== c.nameZh ? c.nameEn : "")}</div></div><button type="button" class="star-btn" data-star="${esc(key)}" aria-pressed="${state.favorites[key] ? "true" : "false"}" aria-label="收藏 ${esc(c.nameZh)}" title="收藏">★</button></div>
             <div class="tag-row" style="margin-top:8px">${rolePill(c.role)}${classContent(c) !== "base" ? contentPill(classContent(c)) : ""}</div>
             <p class="class-desc">${esc(c.notes || "")}</p>
             <div class="class-owner">${esc(classOwnerLine(c) || "初始职阶")}</div>
@@ -1034,7 +1044,7 @@
     const html = `<div class="detail-hero">
       <div style="width:220px;height:220px;border-radius:16px;border:1px solid var(--line);background:radial-gradient(circle at 35% 30%, rgba(82,224,203,.18), transparent 55%), var(--bg-elev-2);display:grid;place-items:center;color:var(--teal);font-family:var(--font-display);font-size:64px;font-weight:700">${esc((c.nameZh || "?").slice(0, 1))}</div>
       <div>
-        <div class="eyebrow">${esc(c.nameEn || "")}</div>
+        <div class="eyebrow">${esc(c.nameEn && c.nameEn !== c.nameZh ? c.nameEn : "")}</div>
         <h2 id="detail-title">${esc(c.nameZh)}</h2>
         <div class="tag-row" style="margin:8px 0">${rolePill(c.role)} ${classContent(c) !== "base" ? contentPill(classContent(c)) : ""}</div>
         <p class="muted">${esc(c.notes || "")}</p>
@@ -1225,7 +1235,7 @@
               const arts = safeArray(bd.masterArts).length ? `<div class="tag-row">${bd.masterArts.map(function (x) { return `<span class="pill">${esc(x)}</span>`; }).join("")}</div>` : `<span class="muted small">待核实</span>`;
               const skills = safeArray(bd.masterSkills).length ? `<div class="tag-row">${bd.masterSkills.map(function (x) { return `<span class="pill">${esc(x)}</span>`; }).join("")}</div>` : `<span class="muted small">待核实</span>`;
               return `<tr>
-                <td><strong>${esc(c.nameZh)}</strong><div class="muted small">${esc(c.nameEn || "")}</div></td>
+              <td><strong>${esc(c.nameZh)}</strong><div class="muted small">${esc(c.nameEn && c.nameEn !== c.nameZh ? c.nameEn : "")}</div></td>
                 <td>${rolePill(c.role)}</td>
                 <td>${arts}</td>
                 <td>${skills}</td>
@@ -1593,7 +1603,7 @@
         <div class="gem-grid" style="margin-top:16px">
           ${safeArray(c.gems).map(function (g) {
             const key = "gem:" + g.id;
-            return `<div class="gem-card" data-cat="${esc(g.category)}"><div class="gem-swatch"></div><div class="gem-body"><h3>${esc(g.nameZh)} <span class="pill">${esc(g.nameEn)}</span></h3><p>${esc(g.effect)}</p><div class="best">适合：${esc(guardText(g.bestFor))}</div><div class="check-row" style="margin-top:8px">${checkButton(key, "已制作", "sm")}<label>已制作</label></div></div></div>`;
+            return `<div class="gem-card" data-cat="${esc(g.category)}"><div class="gem-swatch"></div><div class="gem-body"><h3>${esc(g.nameZh)} ${g.nameEn && g.nameEn !== g.nameZh ? '<span class="pill">' + esc(g.nameEn) + '</span>' : ""}</h3><p>${esc(g.effect)}</p><div class="best">适合：${esc(guardText(g.bestFor))}</div><div class="check-row" style="margin-top:8px">${checkButton(key, "已制作", "sm")}<label>已制作</label></div></div></div>`;
           }).join("")}
         </div>
         <div class="card" style="margin-top:16px"><h3>宝珠建议</h3>${bullets(gemTips.visible)}${gemTips.hidden ? `<p class="muted small">还有 ${gemTips.hidden} 条建议已隐藏。</p>` : ""}</div>`;
@@ -2072,6 +2082,11 @@
     }
     if (target.closest("#spoiler-toggle") || target.closest("#plan-spoiler-toggle")) {
       toggleSpoilerGuard();
+      return;
+    }
+    if (target.closest("#lang-toggle")) {
+      try { localStorage.setItem("zenoblade3-lang", IS_EN ? "zh" : "en"); } catch (e) {}
+      location.href = (IS_EN ? "index.html" : "index-en.html") + location.hash;
       return;
     }
     if (target.closest("#theme-toggle")) {

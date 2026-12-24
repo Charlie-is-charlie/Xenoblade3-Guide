@@ -18,13 +18,13 @@
 
 目前整理了本体七章主线、22位英雄、28个职阶、120条任务、99只冠名怪、20种宝珠、20道料理、场景技能与收集内容，另外还包括主角与英雄配装建议、职阶精通、饰品选择、扩展票Wave 1—4，以及2026 Switch 2 Edition与新增英雄Shimmer（希玛，暂译）。
 
-> 后续计划加入英文界面与内容支持。
+> 已支持中英文双语：页面右上角的 `EN` / `中文` 按钮可随时切换，语言偏好会保存在本机；英文版覆盖全部页面、数据、配装与剧透防护，进度与中文版共用。
 
 ### 怎么使用
 
 - **在线打开（最省事）**：直接访问 [https://charlie-is-charlie.github.io/Xenoblade3-Guide/](https://charlie-is-charlie.github.io/Xenoblade3-Guide/)，电脑和手机浏览器都能看。
-- **Android 离线版**：前往 [Releases 页面](https://github.com/Charlie-is-charlie/Xenoblade3-Guide/releases) 下载 `异度神剑3攻略-1.1.0.apk`（`15.7 MB`）安装。应用内置全部页面与图片，离线也能正常浏览，进度、收藏和笔记都存在本机。
-  - *说明*：APK包名沿用了参考WebView外壳的`cn.fireemblem.guide`，桌面名称、图标和内容都已替换为本攻略。
+- **Android 离线版**：前往 [Releases 页面](https://github.com/Charlie-is-charlie/Xenoblade3-Guide/releases) 下载 `异度神剑3攻略-1.2.0.apk`（`15.8 MB`）安装。应用内置全部页面与图片，离线也能正常浏览，进度、收藏和笔记都存在本机。
+  - *说明*：APK使用独立包名`cn.xenoblade3.guide`，桌面名称、图标和内容均为本攻略（已修复`.jpg` MIME类型、返回键菜单关闭及包名冲突问题）。
 - **下载网页离线包**：同样在Releases页面下载`site.zip`解压后打开`index.html`即可；如果你想用本地服务访问（深链接与浏览器历史记录更稳），也可以在项目目录运行`node server.mjs`，打开`http://127.0.0.1:5193/`。
 
 ### 里面有哪些东西
@@ -33,6 +33,7 @@
 - **配装与开荒参考**：六位主角的开荒/成型配装、22位英雄的宝珠/饰品/战技/技能优先级、28个职阶的精通推荐、46件常用饰品速查，还有队伍模板和连锁顺序。未解锁的角色和职阶会自动锁定。
 - **完整资料速查**：主线七章目标与BOSS提醒、英雄招募与觉醒条件、职阶被动与战技、战斗与衔尾蛇系统、120条重点任务、99只冠名怪（支持按地区和等级筛选）、20种宝珠与20道料理、场景技能、DLC与Switch 2新增内容。
 - **全站搜索与个人记录**：支持中英文关键词搜索（剧透防护开启时只返回已解锁内容），浅色/深色主题可切换。所有勾选进度、收藏和随手记都保存在浏览器本地`localStorage`，支持JSON导出/导入备份，不联网也不上传任何数据。
+- **中英文切换**：右上角的 `EN` / `中文` 按钮在中英文版之间切换，保留当前页面与深链接；语言偏好写入 `localStorage`，下次打开自动进入上次使用的语言。中英文版共用同一份进度、收藏、笔记和备份。
 
 ### 目录结构
 
@@ -42,16 +43,16 @@
 Xenoblade3-Guide/
 ├─ .github/workflows/pages.yml   GitHub Pages 自动部署与 Release 发布配置
 ├─ docs/screenshots/             README 界面预览截图
-├─ site/                         网页静态文件（HTML、JS、CSS、数据与图片）
+├─ site/                         网页静态文件（中文/英文 HTML、app.js/app-en.js、data/data-en 与图片）
 ├─ site.zip                      网页离线压缩包（与 Pages 部署内容一致）
-├─ 异度神剑3攻略-1.1.0.apk        Android 离线安装包
+├─ 异度神剑3攻略-1.2.0.apk        Android 离线安装包
 ├─ SHA256SUMS.txt                发布文件 SHA-256 校验值
 └─ README.md
 ```
 
 ### 验证情况
 
-本地开发版本已通过`node tests/core.test.cjs`（jsdom数据与交互测试）全部**93/93**项检查，涵盖引用完整性、14个页面渲染、配装与剧透锁定、版本筛选、进度计算、导入导出、主题切换和搜索过滤；同时用Chrome检查了`390px`、`768px`、`1440px`三种宽度下的排版与移动端抽屉菜单，未发现横向溢出或运行时报错。
+本地开发版本已通过`node tests/core.test.cjs`（jsdom数据与交互测试）全部**93/93**项检查，以及`node tests/en.test.cjs`英文版**41/41**项检查和`node tests/en-spoiler.cjs`英文版剧透进度检查；涵盖引用完整性、14个页面渲染、配装与剧透锁定、版本筛选、进度计算、导入导出、主题切换、搜索过滤和中英文数据一致性。同时用Chrome检查了`390px`、`768px`、`1440px`三种宽度下的排版、移动端抽屉菜单、语言切换按钮、深链接保留与语言偏好重定向，未发现横向溢出或运行时报错。
 
 ### 资料来源与待完善处
 
@@ -77,13 +78,15 @@ An unofficial, offline-first guide for *Xenoblade Chronicles 3*, available both 
 
 It covers the 7 main story chapters, 22 Heroes, 28 Classes, 120 key quests, 99 Unique Monsters, 20 Gems, 20 cooking recipes, Field Skills, collectibles, party/Hero build recommendations, class mastery priorities, accessories, Expansion Pass Waves 1–4, plus the 2026 Switch 2 Edition and new Hero Shimmer.
 
-> **Language status**: The guide content is currently in Simplified Chinese. An English interface and translation are planned for future updates.
+<img src="docs/screenshots/home-en.png" alt="English edition home page" width="100%">
+
+> **Bilingual support**: Use the `EN` / `中文` button in the top-right corner to switch languages. The choice is saved locally and the current page/deep link is preserved. Progress, favorites, notes, and JSON backups are shared between the Chinese and English editions.
 
 ### Quick Start
 
 - **Web (Recommended)**: Open [https://charlie-is-charlie.github.io/Xenoblade3-Guide/](https://charlie-is-charlie.github.io/Xenoblade3-Guide/) directly in any desktop or mobile browser.
-- **Android APK**: Download `异度神剑3攻略-1.1.0.apk` (`15.7 MB`) from the [Releases page](https://github.com/Charlie-is-charlie/Xenoblade3-Guide/releases). All pages, data, and images are bundled for offline use, and progress is stored locally on your device.
-  - *Note*: The APK reuses the package ID `cn.fireemblem.guide` from its reference WebView wrapper, while the app name, icon, assets, and content belong to this guide.
+- **Android APK**: Download `异度神剑3攻略-1.2.0.apk` (`15.8 MB`) from the [Releases page](https://github.com/Charlie-is-charlie/Xenoblade3-Guide/releases). All pages, data, and images are bundled for offline use, and progress is stored locally on your device.
+  - *Note*: The APK uses its own package ID `cn.xenoblade3.guide` (with JPEG MIME type, back-button drawer close, and package-conflict fixes included).
 - **Offline Zip**: Download `site.zip` from Releases, extract it, and open `index.html`. If you prefer a local server for cleaner history/deep links, run `node server.mjs` and open `http://127.0.0.1:5193/`.
 
 ### Highlights
@@ -91,6 +94,7 @@ It covers the 7 main story chapters, 22 Heroes, 28 Classes, 120 key quests, 99 U
 - **Spoiler Protection (On by default)**: Starts at Chapter 1 and hides later chapters, Heroes, Classes, quests, Unique Monsters, recipes, and DLC until you advance your progress under *My Plan* (`我的计划`). Current-chapter story summaries stay collapsed until expanded, and the toggle in the top-right corner turns protection on or off anytime. You can also switch between *Base Game Only* and *Full Edition* to hide DLC content.
 - **Builds & Progression**: Early- and late-game builds for the 6 main characters, Gem/Accessory/Art/Skill priorities for all 22 Heroes, mastery advice for 28 Classes, a quick reference for 46 useful accessories, team templates, and Chain Attack order.
 - **Searchable Reference**: Fast client-side search supporting both Chinese and English names (automatically respecting spoiler filters and edition settings), dark/light themes, local `localStorage` tracking, and JSON backup import/export with zero tracking or network requests.
+- **Language Switch**: The `EN` / `中文` button toggles between the Chinese and English editions while preserving the current page and deep link. The preference is saved in `localStorage`; progress, favorites, notes, and backups are shared across both languages.
 
 ### Repository Layout
 
@@ -102,14 +106,14 @@ Xenoblade3-Guide/
 ├─ docs/screenshots/             README preview screenshots
 ├─ site/                         Static site source (HTML, JS, CSS, data, assets)
 ├─ site.zip                      Packaged offline site archive
-├─ 异度神剑3攻略-1.1.0.apk        Standalone offline Android APK
+├─ 异度神剑3攻略-1.2.0.apk        Standalone offline Android APK
 ├─ SHA256SUMS.txt                SHA-256 checksums for release files
 └─ README.md
 ```
 
 ### Verification
 
-The full local workspace passes **93/93** automated `jsdom` checks (`node tests/core.test.cjs`), covering data integrity, all 14 views, build cards, spoiler gating, DLC filtering, progress tracking, JSON backup/reset, theme switching, and search. Responsive layouts were also checked in Chrome at `390px`, `768px`, and `1440px` widths with no horizontal overflow or runtime errors.
+The full local workspace passes **93/93** automated `jsdom` checks for the Chinese edition (`node tests/core.test.cjs`), **41/41** for the English edition (`node tests/en.test.cjs`), and the English spoiler-progression check (`node tests/en-spoiler.cjs`), covering data integrity, all 14 views, build cards, spoiler gating, DLC filtering, progress tracking, JSON backup/reset, theme switching, search, and English data consistency. Responsive layouts were also checked in Chrome at `390px`, `768px`, and `1440px` widths, including the language toggle, deep-link preservation, and language-preference redirect, with no horizontal overflow or runtime errors.
 
 ### Sources & Known Gaps
 

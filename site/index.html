@@ -7,6 +7,15 @@
   <meta name="description" content="《异度神剑3》中文离线攻略：主线七章、配装推荐、22 位英雄、28 个职阶、战斗系统、衔尾蛇、任务、冠名怪、宝珠、料理、DLC 与 Switch 2 新增内容。">
   <title>异度神剑3 攻略 · Aionios Guide</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("zenoblade3-lang") === "en") {
+          location.replace("index-en.html" + location.hash);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -42,6 +51,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             <span>搜索</span>
           </button>
+          <button class="lang-pill" id="lang-toggle" title="Switch to English" aria-label="Switch to English">EN</button>
           <button class="spoiler-pill" id="spoiler-toggle" aria-pressed="true" title="切换剧透防护">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.5 3 7.5 7.5 9 4.5-1.5 7.5-4.5 7.5-9V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span id="spoiler-label">剧透防护 开</span>

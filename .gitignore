@@ -3,6 +3,7 @@ android-tools/
 apk-build/
 node_modules/
 .chrome-profile*/
+.npm-cache/
 
 # Local development & research files (matching reference release repo layout)
 research/
